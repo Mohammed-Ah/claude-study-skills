@@ -5,6 +5,9 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Fixed
+- Flashcard type filter: MCQs can now be filtered as Concept MCQ or Calculation MCQ (plus All MCQ). Previously the only options were all MCQs or every calculation card, so concept and calculation MCQs couldn't be separated. "Calculation (all types)" remains when fill-in or short-answer cards need working. Example pages rebuilt.
+
 ### Added
 - Authors section in the README.
 - `write-report` skill: Word (.docx) reports and homework write-ups in a fixed house format (Times New Roman; title 18 bold, question 16 bold, part 14 bold, body 12), Word-only line-spacing presets, and a flexible section structure that follows each assignment's requirements.

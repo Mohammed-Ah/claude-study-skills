@@ -93,7 +93,7 @@ The template already implements the full spec:
 - fill-in has Check + Enter, the verdict and the accepted answer
 - short answer works as type → "Show model answer" → "I had it" / "I missed points"
 - header with number, source, topic, type and status chip
-- type filter (built from the types present, plus Calculation), topic dropdown, Shuffle, Review missed (reopens missed cards), Reset, theme toggle
+- type filter (built from the types present; MCQs split into Concept MCQ / Calculation MCQ when the deck has both, plus Calculation across all types when non-MCQ cards need working), topic dropdown, Shuffle, Review missed (reopens missed cards), Reset, theme toggle
 - stats line, a clickable map grid, and a weak-topics panel (flags 2+ tried under 70 %)
 - A–D and ←/→ keys; state in memory only
 - Bricolage Grotesque / Atkinson Hyperlegible / JetBrains Mono fonts
