@@ -251,6 +251,8 @@ function rebuild(keepIdx){
   view = order.filter(i => {
     const c = CARDS[i];
     if (typeF === "calc" && !c.calc) return false;
+    if (typeF === "mcq-concept" && !(c.type === "mcq" && !c.calc)) return false;
+    if (typeF === "mcq-calc" && !(c.type === "mcq" && c.calc)) return false;
     if (["mcq","fill","short"].includes(typeF) && c.type !== typeF) return false;
     if (topicF !== "all" && c.topic !== +topicF) return false;
     if (reviewMode && state[i].status !== "missed") return false;
@@ -407,9 +409,13 @@ function renderWeak(){
 /* ---------- controls ---------- */
 function init(){
   const present = [...new Set(CARDS.map(c => c.type))];
+  const mcqSplit = CARDS.some(c => c.type === "mcq" && c.calc) && CARDS.some(c => c.type === "mcq" && !c.calc);
+  const calcOutsideMcq = CARDS.some(c => c.calc && c.type !== "mcq");
   $("#typeF").innerHTML = `<option value="all">All</option>` +
-    present.map(t => `<option value="${t}">${TYPE_NAME[t]}</option>`).join("") +
-    (CARDS.some(c => c.calc) ? `<option value="calc">Calculation</option>` : "");
+    present.map(t => t === "mcq" && mcqSplit
+      ? `<option value="mcq">All MCQ</option><option value="mcq-concept">Concept MCQ</option><option value="mcq-calc">Calculation MCQ</option>`
+      : `<option value="${t}">${TYPE_NAME[t]}</option>`).join("") +
+    (CARDS.some(c => c.calc) && (!mcqSplit || calcOutsideMcq) ? `<option value="calc">Calculation (all types)</option>` : "");
   $("#topicF").innerHTML = `<option value="all">All topics</option>` + TOPICS.map((t, i) => `<option value="${i}">${esc(t)}</option>`).join("");
   const plain = LABELS.untried === "Not tried" && LABELS.current === "Current" && LABELS.correct === "Correct" && LABELS.missed === "Missed";
   $("#legend").textContent = plain ? "" : `Status: ${LABELS.untried} = not tried · ${LABELS.current} = current · ${LABELS.correct} = correct · ${LABELS.missed} = missed`;
